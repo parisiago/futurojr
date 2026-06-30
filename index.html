@@ -1,0 +1,395 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.w{font-family:var(--font-sans);padding:0 0 2rem}
+.hero{background:#0F6E56;border-radius:16px;padding:28px 28px 24px;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;right:-20px;top:-20px;width:160px;height:160px;border-radius:50%;background:#1D9E75;opacity:.35}
+.hero-bg2{position:absolute;right:40px;bottom:-40px;width:100px;height:100px;border-radius:50%;background:#085041;opacity:.5}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:.08em;color:#5DCAA5;text-transform:uppercase;margin-bottom:8px}
+.hero h1{font-size:24px;font-weight:500;color:#fff;line-height:1.2;margin-bottom:6px;position:relative}
+.hero-sub{font-size:13px;color:#9FE1CB;position:relative}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px;position:relative}
+.hstat{background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px;border:0.5px solid rgba(255,255,255,.15)}
+.hstat-n{font-size:20px;font-weight:500;color:#fff}
+.hstat-l{font-size:11px;color:#9FE1CB;margin-top:1px}
+.nav{display:flex;gap:6px;margin-bottom:1.5rem}
+.nav-btn{font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;border:0.5px solid var(--border-strong);color:var(--text-secondary);cursor:pointer;background:var(--surface-2);transition:all .15s}
+.nav-btn.on{background:#0F6E56;border-color:#0F6E56;color:#fff}
+.section{display:none}
+.section.on{display:block}
+.sec-title{font-size:11px;font-weight:500;letter-spacing:.07em;color:var(--text-muted);text-transform:uppercase;margin-bottom:12px}
+.journey-grid{display:flex;flex-direction:column;gap:1px;border-radius:12px;overflow:hidden;border:0.5px solid var(--border)}
+.jstep{display:flex;align-items:stretch;cursor:pointer;background:var(--surface-2);transition:background .12s}
+.jstep:hover{background:var(--surface-1)}
+.jstep.active{background:#E1F5EE}
+.jstep-left{width:44px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 0;border-right:0.5px solid var(--border);gap:4px}
+.jstep-num{font-size:11px;font-weight:500;color:var(--text-muted)}
+.jstep-dot{width:8px;height:8px;border-radius:50%;background:var(--border-strong)}
+.jstep.active .jstep-dot{background:#0F6E56}
+.jstep-body{flex:1;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.jstep-title{font-size:13px;font-weight:500;color:var(--text-primary)}
+.jstep.active .jstep-title{color:#085041}
+.jstep-desc{font-size:12px;color:var(--text-secondary);margin-top:2px;line-height:1.4}
+.jstep.active .jstep-desc{color:#0F6E56}
+.jstep-badge{font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.jstep-detail{background:#E1F5EE;border-top:0.5px solid #9FE1CB;padding:14px 16px 14px 60px;display:none}
+.jstep-detail.show{display:block}
+.jstep-detail p{font-size:12px;color:#085041;line-height:1.55;margin-bottom:8px}
+.jstep-detail .dblocos{display:flex;flex-direction:column;gap:6px}
+.jstep-detail .dbloco{background:rgba(255,255,255,.6);border-radius:var(--radius);padding:8px 12px;border:0.5px solid #9FE1CB}
+.jstep-detail .dbloco-t{font-size:12px;font-weight:500;color:#085041}
+.jstep-detail .dbloco-d{font-size:12px;color:#0F6E56;margin-top:2px;line-height:1.4}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mod{background:var(--surface-2);border:0.5px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.mod-top{display:flex;align-items:center;gap:10px}
+.mod-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mod-meta{}
+.mod-n{font-size:11px;color:var(--text-muted);font-weight:500;letter-spacing:.04em}
+.mod-title{font-size:14px;font-weight:500;color:var(--text-primary)}
+.mod-items{display:flex;flex-direction:column;gap:5px}
+.mod-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-secondary);line-height:1.4}
+.mod-item i{font-size:13px;margin-top:1px;flex-shrink:0}
+.mod-foot{padding-top:10px;border-top:0.5px solid var(--border);display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500}
+.perfis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.5rem}
+.perf{border-radius:12px;padding:14px 16px;border:0.5px solid transparent}
+.perf-name{font-size:13px;font-weight:500;margin-bottom:4px}
+.perf-desc{font-size:12px;line-height:1.4}
+.perf-how{font-size:11px;margin-top:6px;font-style:italic}
+.delivs{display:flex;flex-direction:column;gap:0;border-radius:12px;overflow:hidden;border:0.5px solid var(--border)}
+.deliv{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--surface-2);border-bottom:0.5px solid var(--border)}
+.deliv:last-child{border-bottom:none}
+.deliv-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.deliv-mod{font-size:12px;color:var(--text-muted);width:72px;flex-shrink:0}
+.deliv-name{font-size:13px;font-weight:500;color:var(--text-primary);flex:1}
+.deliv-badge{font-size:11px;padding:3px 10px;border-radius:20px}
+.cycle-wrap{background:var(--surface-2);border:0.5px solid var(--border);border-radius:14px;padding:18px 20px}
+.cycle-row{display:flex;align-items:center;gap:0;flex-wrap:nowrap;overflow:hidden}
+.cs{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;min-width:0}
+.cs-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cs-label{font-size:11px;color:var(--text-secondary);text-align:center;line-height:1.3}
+.cs-arrow{color:var(--text-muted);font-size:13px;flex-shrink:0;margin:0 -2px;padding-bottom:14px}
+.cs.highlight .cs-dot{background:#0F6E56}
+.cs.highlight .cs-label{color:#0F6E56;font-weight:500}
+.horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.hor{border-radius:12px;padding:14px 16px;border:0.5px solid var(--border);background:var(--surface-2)}
+.hor-period{font-size:11px;font-weight:500;letter-spacing:.05em;margin-bottom:6px}
+.hor-title{font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:8px}
+.hor-items{display:flex;flex-direction:column;gap:4px}
+.hor-item{font-size:12px;color:var(--text-secondary);display:flex;align-items:center;gap:6px}
+.hor-item::before{content:'';width:4px;height:4px;border-radius:50%;background:#1D9E75;flex-shrink:0}
+</style>
+
+<div class="w">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-bg2"></div>
+    <div class="hero-eyebrow">Empresa Júnior · UFBA · Administração</div>
+    <h1>Programa Futuro Jr</h1>
+    <div class="hero-sub">Orientação acadêmica e profissional para estudantes do ensino médio público</div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">10</div><div class="hstat-l">Etapas</div></div>
+      <div class="hstat"><div class="hstat-n">4</div><div class="hstat-l">Módulos</div></div>
+      <div class="hstat"><div class="hstat-n">1:1</div><div class="hstat-l">Mentoria</div></div>
+      <div class="hstat"><div class="hstat-n">∞</div><div class="hstat-l">Rede alumni</div></div>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav-btn on" onclick="switchTab('jornada',this)">Jornada</div>
+    <div class="nav-btn" onclick="switchTab('modulos',this)">Módulos</div>
+    <div class="nav-btn" onclick="switchTab('perfis',this)">Perfis</div>
+    <div class="nav-btn" onclick="switchTab('carreira',this)">Carreira</div>
+    <div class="nav-btn" onclick="switchTab('ciclo',this)">Ciclo</div>
+  </div>
+
+  <div id="s-jornada" class="section on">
+    <div class="sec-title">Jornada do participante — clique para expandir</div>
+    <div class="journey-grid">
+      <div class="jstep" onclick="toggleStep(this,'d1')">
+        <div class="jstep-left"><div class="jstep-num">01</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Conexão com a escola</div><div class="jstep-desc">Palestras em escolas públicas e projetos sociais</div></div>
+          <div class="jstep-badge" style="background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5">Entrada</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d1"><p>A EJ estabelece parceria com escolas públicas e realiza palestras sobre universidade pública, Administração, mercado de trabalho, liderança e planejamento de carreira.</p><div class="dblocos"><div class="dbloco"><div class="dbloco-t">Entregável</div><div class="dbloco-d">Convite para inscrição com QR Code para cadastro.</div></div></div></div>
+
+      <div class="jstep" onclick="toggleStep(this,'d2')">
+        <div class="jstep-left"><div class="jstep-num">02</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Inscrição</div><div class="jstep-desc">Cadastro de estudantes e mentores com perfil e interesses</div></div>
+          <div class="jstep-badge" style="background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC">Seleção</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d2"><p>Estudantes informam série, interesses, objetivos, disponibilidade e expectativas. Membros da EJ se inscrevem como mentores simultaneamente.</p><div class="dblocos"><div class="dbloco"><div class="dbloco-t">Dados coletados</div><div class="dbloco-d">Série escolar, interesses profissionais, objetivos, disponibilidade e expectativas de cada participante.</div></div></div></div>
+
+      <div class="jstep" onclick="toggleStep(this,'d3')">
+        <div class="jstep-left"><div class="jstep-num">03</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Match mentor–mentorado</div><div class="jstep-desc">Conexão por perfil, curso de interesse e afinidade</div></div>
+          <div class="jstep-badge" style="background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC">Match</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d3"><p>Cada estudante é conectado a um membro da EJ que se torna seu ponto de apoio durante todo o programa. Aqui nasce o relacionamento.</p><div class="dblocos"><div class="dbloco"><div class="dbloco-t">Resultado</div><div class="dbloco-d">O estudante passa a ter alguém da universidade para responder dúvidas e compartilhar experiências reais.</div></div></div></div>
+
+      <div class="jstep" onclick="toggleStep(this,'d4')">
+        <div class="jstep-left"><div class="jstep-num">04</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Diagnóstico individual</div><div class="jstep-desc">Primeiro encontro — perfil, sonhos e ponto de partida</div></div>
+          <div class="jstep-badge" style="background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5">Início</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d4"><p>O mentor busca compreender quem é o estudante, seus sonhos, dificuldades e o que já sabe sobre universidade e profissões.</p><div class="dblocos"><div class="dbloco"><div class="dbloco-t">O que é mapeado</div><div class="dbloco-d">Perfil pessoal, conhecimento sobre universidade, conhecimento sobre profissões, planejamento de carreira e competências já desenvolvidas.</div></div></div></div>
+
+      <div class="jstep active" onclick="toggleStep(this,'d5')">
+        <div class="jstep-left"><div class="jstep-num">05</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Jornada de desenvolvimento</div><div class="jstep-desc">4 módulos estruturados de mentoria — o núcleo do programa</div></div>
+          <div class="jstep-badge" style="background:#0F6E56;color:#fff;border:0.5px solid #0F6E56">Núcleo</div>
+        </div>
+      </div>
+      <div class="jstep-detail show" id="d5"><p>O coração do programa. Quatro módulos que conduzem o estudante do autoconhecimento até a preparação profissional, com entregáveis concretos em cada etapa.</p><div class="dblocos"><div class="dbloco"><div class="dbloco-t">M1 — Autoconhecimento</div><div class="dbloco-d">Valores, habilidades, perfil comportamental e primeiros fios de carreira. Entrega: Mapa de Potencial.</div></div><div class="dbloco"><div class="dbloco-t">M2 — Universidade e oportunidades</div><div class="dbloco-d">ENEM, SISU, bolsas e vida universitária. Entrega: Plano de ingresso.</div></div><div class="dbloco"><div class="dbloco-t">M3 — Universo universitário e carreiras</div><div class="dbloco-d">Panorama plural de cursos e encontro com mentor do curso de interesse. Entrega: Mapa de carreiras possíveis.</div></div><div class="dbloco"><div class="dbloco-t">M4 — Construção de carreira</div><div class="dbloco-d">Planejamento em 3 horizontes, currículo, LinkedIn e pitch. Entrega: Kit de entrada profissional.</div></div></div></div>
+
+      <div class="jstep" onclick="toggleStep(this,'d6')">
+        <div class="jstep-left"><div class="jstep-num">06</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Vivência universitária</div><div class="jstep-desc">Um dia como universitário na UFBA</div></div>
+          <div class="jstep-badge" style="background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5">Imersão</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d6"><p>Os estudantes visitam a UFBA, conhecem a Faculdade de Administração, conversam com membros da EJ, conhecem projetos de extensão e participam de uma oficina prática.</p><div class="dblocos"><div class="dbloco"><div class="dbloco-t">Impacto</div><div class="dbloco-d">Reduz a distância psicológica entre escola pública e universidade. Muitos estudantes nunca pisaram em um campus.</div></div></div></div>
+
+      <div class="jstep" onclick="toggleStep(this,'d7')">
+        <div class="jstep-left"><div class="jstep-num">07</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Projeto de futuro</div><div class="jstep-desc">Plano de desenvolvimento pessoal pós-programa</div></div>
+          <div class="jstep-badge" style="background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27">Plano</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d7"><p>Com apoio do mentor, cada participante constrói seu plano de desenvolvimento: objetivo principal, próximos passos concretos e metas com prazo.</p></div>
+
+      <div class="jstep" onclick="toggleStep(this,'d8')">
+        <div class="jstep-left"><div class="jstep-num">08</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Encerramento</div><div class="jstep-desc">Evento na Faculdade de Administração com certificação</div></div>
+          <div class="jstep-badge" style="background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27">Celebração</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d8"><p>Evento realizado na Faculdade de Administração com entrega de certificado, currículo finalizado e plano de desenvolvimento. Momento de celebrar as conquistas de cada participante.</p></div>
+
+      <div class="jstep" onclick="toggleStep(this,'d9')">
+        <div class="jstep-left"><div class="jstep-num">09</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Rede Futuro Jr</div><div class="jstep-desc">Comunidade permanente de ex-participantes</div></div>
+          <div class="jstep-badge" style="background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5">Rede</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d9"><p>O vínculo não termina no encerramento. A EJ mantém uma comunidade ativa de ex-participantes com acesso a oportunidades, oficinas, eventos e possibilidade de retornar como mentor voluntário.</p></div>
+
+      <div class="jstep" onclick="toggleStep(this,'d10')">
+        <div class="jstep-left"><div class="jstep-num">10</div><div class="jstep-dot"></div></div>
+        <div class="jstep-body">
+          <div><div class="jstep-title">Ciclo de transformação</div><div class="jstep-desc">Ex-participante retorna como mentor e fecha o ciclo</div></div>
+          <div class="jstep-badge" style="background:#0F6E56;color:#fff;border:0.5px solid #0F6E56">Legado</div>
+        </div>
+      </div>
+      <div class="jstep-detail" id="d10"><p>O ciclo se fecha quando um ex-participante ingressa na universidade, desenvolve sua carreira e retorna como mentor voluntário, transformando a trajetória de novos estudantes.</p></div>
+    </div>
+  </div>
+
+  <div id="s-modulos" class="section">
+    <div class="sec-title">4 módulos de mentoria</div>
+    <div class="mods" style="margin-bottom:1.5rem">
+      <div class="mod">
+        <div class="mod-top">
+          <div class="mod-icon" style="background:#EEEDFE"><i class="ti ti-brain" style="color:#534AB7;font-size:18px" aria-hidden="true"></i></div>
+          <div class="mod-meta"><div class="mod-n">Módulo 01</div><div class="mod-title">Autoconhecimento</div></div>
+        </div>
+        <div class="mod-items">
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#534AB7" aria-hidden="true"></i>Valores pessoais (top 5)</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#534AB7" aria-hidden="true"></i>Interesses e habilidades</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#534AB7" aria-hidden="true"></i>Perfil comportamental</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#534AB7" aria-hidden="true"></i>Sementes de carreira</div>
+        </div>
+        <div class="mod-foot" style="color:#534AB7"><i class="ti ti-file-text" style="font-size:14px" aria-hidden="true"></i> Mapa de Potencial</div>
+      </div>
+      <div class="mod">
+        <div class="mod-top">
+          <div class="mod-icon" style="background:#E6F1FB"><i class="ti ti-school" style="color:#185FA5;font-size:18px" aria-hidden="true"></i></div>
+          <div class="mod-meta"><div class="mod-n">Módulo 02</div><div class="mod-title">Universidade e oportunidades</div></div>
+        </div>
+        <div class="mod-items">
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#185FA5" aria-hidden="true"></i>ENEM e SISU</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#185FA5" aria-hidden="true"></i>Bolsas e permanência estudantil</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#185FA5" aria-hidden="true"></i>Vida universitária na UFBA</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#185FA5" aria-hidden="true"></i>Extensão, pesquisa e EJ</div>
+        </div>
+        <div class="mod-foot" style="color:#185FA5"><i class="ti ti-file-text" style="font-size:14px" aria-hidden="true"></i> Plano de ingresso</div>
+      </div>
+      <div class="mod">
+        <div class="mod-top">
+          <div class="mod-icon" style="background:#E1F5EE"><i class="ti ti-users" style="color:#0F6E56;font-size:18px" aria-hidden="true"></i></div>
+          <div class="mod-meta"><div class="mod-n">Módulo 03</div><div class="mod-title">Universo universitário e carreiras</div></div>
+        </div>
+        <div class="mod-items">
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#0F6E56" aria-hidden="true"></i>Panorama plural de cursos</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#0F6E56" aria-hidden="true"></i>Mentor do curso de interesse</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#0F6E56" aria-hidden="true"></i>Carreiras além da sala de aula</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#0F6E56" aria-hidden="true"></i>Como funciona uma EJ</div>
+        </div>
+        <div class="mod-foot" style="color:#0F6E56"><i class="ti ti-file-text" style="font-size:14px" aria-hidden="true"></i> Mapa de carreiras possíveis</div>
+      </div>
+      <div class="mod">
+        <div class="mod-top">
+          <div class="mod-icon" style="background:#FAEEDA"><i class="ti ti-briefcase" style="color:#854F0B;font-size:18px" aria-hidden="true"></i></div>
+          <div class="mod-meta"><div class="mod-n">Módulo 04</div><div class="mod-title">Construção de carreira</div></div>
+        </div>
+        <div class="mod-items">
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#854F0B" aria-hidden="true"></i>Planejamento em 3 horizontes</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#854F0B" aria-hidden="true"></i>Currículo e LinkedIn</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#854F0B" aria-hidden="true"></i>Pitch pessoal (60 segundos)</div>
+          <div class="mod-item"><i class="ti ti-chevron-right" style="color:#854F0B" aria-hidden="true"></i>Simulação de entrevista</div>
+        </div>
+        <div class="mod-foot" style="color:#854F0B"><i class="ti ti-file-text" style="font-size:14px" aria-hidden="true"></i> Kit de entrada profissional</div>
+      </div>
+    </div>
+    <div class="sec-title">Entregáveis acumulados</div>
+    <div class="delivs">
+      <div class="deliv"><div class="deliv-dot" style="background:#534AB7"></div><div class="deliv-mod">Módulo 01</div><div class="deliv-name">Mapa de Potencial</div><div class="deliv-badge" style="background:#EEEDFE;color:#3C3489;border:0.5px solid #AFA9EC">Autoconhecimento</div></div>
+      <div class="deliv"><div class="deliv-dot" style="background:#185FA5"></div><div class="deliv-mod">Módulo 02</div><div class="deliv-name">Plano de ingresso na universidade</div><div class="deliv-badge" style="background:#E6F1FB;color:#0C447C;border:0.5px solid #85B7EB">Acadêmico</div></div>
+      <div class="deliv"><div class="deliv-dot" style="background:#0F6E56"></div><div class="deliv-mod">Módulo 03</div><div class="deliv-name">Mapa de carreiras possíveis</div><div class="deliv-badge" style="background:#E1F5EE;color:#085041;border:0.5px solid #5DCAA5">Exploração</div></div>
+      <div class="deliv"><div class="deliv-dot" style="background:#854F0B"></div><div class="deliv-mod">Módulo 04</div><div class="deliv-name">Currículo + pitch + plano de carreira</div><div class="deliv-badge" style="background:#FAEEDA;color:#633806;border:0.5px solid #EF9F27">Profissional</div></div>
+      <div class="deliv"><div class="deliv-dot" style="background:#0F6E56"></div><div class="deliv-mod">Encerramento</div><div class="deliv-name">Certificado + Projeto de Futuro completo</div><div class="deliv-badge" style="background:#0F6E56;color:#fff;border:0.5px solid #0F6E56">Final</div></div>
+    </div>
+  </div>
+
+  <div id="s-perfis" class="section">
+    <div class="sec-title">Perfis comportamentais — módulo 1</div>
+    <div class="perfis">
+      <div class="perf" style="background:#FAECE7;border-color:#F0997B">
+        <div class="perf-name" style="color:#712B13"><i class="ti ti-bolt" style="font-size:14px;margin-right:5px" aria-hidden="true"></i>Realizador</div>
+        <div class="perf-desc" style="color:#993C1D">Direto, determinado, foca em resultados. Age rápido e gosta de desafios.</div>
+        <div class="perf-how" style="color:#D85A30">Age primeiro, reflete depois</div>
+      </div>
+      <div class="perf" style="background:#E6F1FB;border-color:#85B7EB">
+        <div class="perf-name" style="color:#0C447C"><i class="ti ti-speakerphone" style="font-size:14px;margin-right:5px" aria-hidden="true"></i>Comunicador</div>
+        <div class="perf-desc" style="color:#185FA5">Expressivo, entusiasta, gosta de pessoas. Inspira e convence com facilidade.</div>
+        <div class="perf-how" style="color:#378ADD">Envolve emocionalmente</div>
+      </div>
+      <div class="perf" style="background:#E1F5EE;border-color:#5DCAA5">
+        <div class="perf-name" style="color:#085041"><i class="ti ti-heart" style="font-size:14px;margin-right:5px" aria-hidden="true"></i>Apoiador</div>
+        <div class="perf-desc" style="color:#0F6E56">Paciente, leal, busca harmonia. Escuta bem e prefere trabalhar em equipe.</div>
+        <div class="perf-how" style="color:#1D9E75">Estabiliza o grupo</div>
+      </div>
+      <div class="perf" style="background:#EEEDFE;border-color:#AFA9EC">
+        <div class="perf-name" style="color:#26215C"><i class="ti ti-zoom-in" style="font-size:14px;margin-right:5px" aria-hidden="true"></i>Analista</div>
+        <div class="perf-desc" style="color:#534AB7">Detalhista, cuidadoso, busca precisão. Pensa antes de agir, preza pela qualidade.</div>
+        <div class="perf-how" style="color:#7F77DD">Garante a profundidade</div>
+      </div>
+    </div>
+    <div style="background:var(--surface-1);border-radius:10px;padding:12px 16px;border:0.5px solid var(--border)">
+      <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:4px">Metodologia de aplicação</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.55">Reflexão guiada pelo mentor — sem ferramentas pagas. O estudante escolhe seu perfil dominante e complementar através de conversa estruturada. O objetivo não é rotular, mas abrir reflexão sobre como cada pessoa age e se relaciona.</div>
+    </div>
+  </div>
+
+  <div id="s-carreira" class="section">
+    <div class="sec-title">Planejamento em 3 horizontes — módulo 4</div>
+    <div class="horizons">
+      <div class="hor" style="border-color:#5DCAA5">
+        <div class="hor-period" style="color:#0F6E56">Horizonte 1 · 12 meses</div>
+        <div class="hor-title">O que fazer agora</div>
+        <div class="hor-items">
+          <div class="hor-item">Inscrever-se no ENEM</div>
+          <div class="hor-item">Reforçar redação e matemática</div>
+          <div class="hor-item">Criar perfil no LinkedIn</div>
+          <div class="hor-item">Finalizar currículo</div>
+        </div>
+      </div>
+      <div class="hor" style="border-color:#9FE1CB">
+        <div class="hor-period" style="color:#0F6E56">Horizonte 2 · 3 anos</div>
+        <div class="hor-title">Onde quero estar</div>
+        <div class="hor-items">
+          <div class="hor-item">Ingressar na universidade</div>
+          <div class="hor-item">Escolher o curso certo</div>
+          <div class="hor-item">Primeiro estágio ou projeto</div>
+          <div class="hor-item">Desenvolver competências-chave</div>
+        </div>
+      </div>
+      <div class="hor" style="border-color:#E1F5EE">
+        <div class="hor-period" style="color:#1D9E75">Horizonte 3 · 10 anos</div>
+        <div class="hor-title">Quem quero ser</div>
+        <div class="hor-items">
+          <div class="hor-item">Profissional de impacto</div>
+          <div class="hor-item">Referência na área de interesse</div>
+          <div class="hor-item">Contribuir com a comunidade</div>
+          <div class="hor-item">Retornar como mentor</div>
+        </div>
+      </div>
+    </div>
+    <div class="sec-title">Kit de entrada profissional</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;text-align:center">
+        <i class="ti ti-id" style="font-size:24px;color:#0F6E56;margin-bottom:8px;display:block" aria-hidden="true"></i>
+        <div style="font-size:13px;font-weight:500;color:var(--text-primary)">Currículo</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:3px">Pronto para uso real</div>
+      </div>
+      <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;text-align:center">
+        <i class="ti ti-brand-linkedin" style="font-size:24px;color:#0F6E56;margin-bottom:8px;display:block" aria-hidden="true"></i>
+        <div style="font-size:13px;font-weight:500;color:var(--text-primary)">LinkedIn</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:3px">Perfil criado e revisado</div>
+      </div>
+      <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:14px 16px;text-align:center">
+        <i class="ti ti-microphone" style="font-size:24px;color:#0F6E56;margin-bottom:8px;display:block" aria-hidden="true"></i>
+        <div style="font-size:13px;font-weight:500;color:var(--text-primary)">Pitch pessoal</div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:3px">60 segundos, ensaiado</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="s-ciclo" class="section">
+    <div class="sec-title">Ciclo de transformação</div>
+    <div class="cycle-wrap" style="margin-bottom:1.5rem">
+      <div class="cycle-row">
+        <div class="cs"><div class="cs-dot" style="background:var(--surface-1);border:0.5px solid var(--border-strong)"><i class="ti ti-user" style="font-size:13px;color:var(--text-secondary)" aria-hidden="true"></i></div><div class="cs-label">Ensino médio</div></div>
+        <div class="cs-arrow">→</div>
+        <div class="cs"><div class="cs-dot" style="background:#EEEDFE;border:0.5px solid #AFA9EC"><i class="ti ti-star" style="font-size:13px;color:#534AB7" aria-hidden="true"></i></div><div class="cs-label">Conhece o programa</div></div>
+        <div class="cs-arrow">→</div>
+        <div class="cs"><div class="cs-dot" style="background:#E1F5EE;border:0.5px solid #5DCAA5"><i class="ti ti-users" style="font-size:13px;color:#0F6E56" aria-hidden="true"></i></div><div class="cs-label">Participa da mentoria</div></div>
+        <div class="cs-arrow">→</div>
+        <div class="cs"><div class="cs-dot" style="background:#E6F1FB;border:0.5px solid #85B7EB"><i class="ti ti-school" style="font-size:13px;color:#185FA5" aria-hidden="true"></i></div><div class="cs-label">Ingressa na universidade</div></div>
+        <div class="cs-arrow">→</div>
+        <div class="cs"><div class="cs-dot" style="background:#FAEEDA;border:0.5px solid #EF9F27"><i class="ti ti-briefcase" style="font-size:13px;color:#854F0B" aria-hidden="true"></i></div><div class="cs-label">Desenvolve carreira</div></div>
+        <div class="cs-arrow">→</div>
+        <div class="cs highlight"><div class="cs-dot"><i class="ti ti-refresh" style="font-size:13px;color:#fff" aria-hidden="true"></i></div><div class="cs-label">Retorna como mentor</div></div>
+      </div>
+    </div>
+    <div style="background:var(--surface-2);border:0.5px solid var(--border);border-radius:14px;padding:18px 20px">
+      <div style="font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:10px">Por que o ciclo importa</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:10px;align-items:flex-start"><div style="width:6px;height:6px;border-radius:50%;background:#0F6E56;flex-shrink:0;margin-top:5px"></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.5">O programa deixa de ser apenas uma ação social e passa a ser uma iniciativa institucional da EJ com impacto sustentável.</div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start"><div style="width:6px;height:6px;border-radius:50%;background:#0F6E56;flex-shrink:0;margin-top:5px"></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.5">Ex-participantes que se tornam mentores trazem credibilidade real: já estiveram no mesmo lugar que os novos estudantes.</div></div>
+        <div style="display:flex;gap:10px;align-items:flex-start"><div style="width:6px;height;6px;border-radius:50%;background:#0F6E56;flex-shrink:0;margin-top:5px"></div><div style="font-size:12px;color:var(--text-secondary);line-height:1.5">Conecta impacto social, formação de lideranças e aproximação entre universidade e comunidade — missão central de uma EJ.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function switchTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('s-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+function toggleStep(el, detailId) {
+  const detail = document.getElementById(detailId);
+  const isOpen = detail.classList.contains('show');
+  document.querySelectorAll('.jstep-detail').forEach(d => d.classList.remove('show'));
+  document.querySelectorAll('.jstep').forEach(s => s.classList.remove('active'));
+  if (!isOpen) {
+    detail.classList.add('show');
+    el.classList.add('active');
+  }
+}
+</script>
